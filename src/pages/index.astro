@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import { Blocks } from "emdash/ui";
+
+import { homeBlockComponents, loadHomePage } from "../components/registry";
+
+/* 所有数据都在 loadHomePage() 内部并发获取，这里只等一次 */
+const { layout, settings, cacheHint } = await loadHomePage();
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+}
+---
+
+<Base title={settings.title} description={settings.tagline}>
+	{
+		layout.length ? (
+			<Blocks value={layout} components={homeBlockComponents} />
+		) : (
+			<div class="container">请在 [后台] 编辑主页</div>
+		)
+	}
+</Base>

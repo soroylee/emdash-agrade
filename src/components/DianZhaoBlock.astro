@@ -1,0 +1,88 @@
+---
+// 店铺招牌
+import { Image } from "emdash/ui";
+import type { BlockComponentProps } from "emdash/ui";
+import type { HomeLayoutBlock } from "../../emdash-env";
+
+type DianZhaoValue = Extract<HomeLayoutBlock, { _type: "dianzhao" }>;
+
+const { value } = Astro.props as BlockComponentProps<DianZhaoValue>;
+
+const title = value.title ?? "Wholesale and Retail Trade";
+
+// 后台存的是媒体引用（id + meta.storageKey），没有 src，必须交给 EmDash 的 Image 组件解析
+const avatar = value.avatar;
+const background = value.background;
+---
+
+<section
+	class="dianzhao container"
+	style={background ? undefined : `--bg: url("/dianzhao/bg.png")`}
+>
+	{background && <Image class="dianzhao-bg" image={background} alt="" priority />}
+
+	{
+		avatar ? (
+			<Image class="avatar" image={avatar} alt={avatar.alt ?? ""} priority />
+		) : (
+			<img class="avatar" src="/dianzhao/avatar.png" alt="" />
+		)
+	}
+
+	<div class="shop-info">
+		<h1>{title}</h1>
+	</div>
+</section>
+
+<style>
+	.dianzhao {
+		position: relative;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(10px, 2vw, 24px);
+		aspect-ratio: 1080 / 355;
+		max-height: 240px;
+		padding: clamp(10px, 2vw, 24px) clamp(14px, 4vw, 40px);
+		background-image: var(--bg);
+		background-position: center;
+		background-size: cover;
+		background-repeat: no-repeat;
+		border-radius: 20px 20px 0 0;
+		overflow: hidden;
+	}
+
+	.dianzhao-bg {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.avatar {
+		position: relative;
+		z-index: 1;
+		width: clamp(59px, 18.5vw, 172px);
+		aspect-ratio: 1;
+		padding: 3px;
+		border-radius: 50%;
+		background-color: #fff;
+		object-fit: cover;
+	}
+
+	.shop-info {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		min-width: 0;
+		color: #fff;
+	}
+
+	h1 {
+		font-size: clamp(18px, 3.7vw, 37px);
+		line-height: 1.2;
+		overflow-wrap: anywhere;
+	}
+</style>

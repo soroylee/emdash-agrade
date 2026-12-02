@@ -1,0 +1,459 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "批发和零售贸易",
+		"description": "单页店铺：手表、服装、箱包与配饰",
+		"author": "zgxsnd"
+	},
+	"settings": {
+		"title": "批发和零售贸易",
+		"tagline": "高品质手表、服装、箱包和配饰"
+	},
+	"blockTypes": [
+		{
+			"slug": "dianzhao",
+			"label": "店招",
+			"description": "头像 + 背景图 + 标题",
+			"icon": "storefront",
+			"category": "店铺",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "avatar",
+							"label": "头像",
+							"type": "image"
+						},
+						{
+							"slug": "background",
+							"label": "背景图",
+							"type": "image"
+						},
+						{
+							"slug": "title",
+							"label": "标题",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "about",
+			"label": "关于我们",
+			"description": "标语 + 图标说明 + 品牌图",
+			"icon": "info",
+			"category": "店铺",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "slogan",
+							"label": "标语",
+							"type": "string"
+						},
+						{
+							"slug": "icon",
+							"label": "图标",
+							"type": "image"
+						},
+						{
+							"slug": "title",
+							"label": "标题",
+							"type": "string"
+						},
+						{
+							"slug": "desc",
+							"label": "说明",
+							"type": "text"
+						},
+						{
+							"slug": "brands",
+							"label": "品牌图",
+							"type": "image"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "product_slider",
+			"label": "产品轮播",
+			"description": "自动播放的图片轮播，可设置跳转链接",
+			"icon": "view_carousel",
+			"category": "店铺",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "slides",
+							"label": "轮播图片",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "image",
+										"label": "图片",
+										"type": "image"
+									},
+									{
+										"slug": "href",
+										"label": "跳转链接",
+										"type": "url"
+									},
+									{
+										"slug": "alt",
+										"label": "替代文字",
+										"type": "string"
+									}
+								],
+								"minItems": 1,
+								"maxItems": 20
+							}
+						},
+						{
+							"slug": "interval",
+							"label": "切换间隔（毫秒）",
+							"type": "number"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "ordering",
+			"label": "购买流程",
+			"description": "促销横幅 + 商品图 + 价格说明 + 购买步骤",
+			"icon": "shopping_bag",
+			"category": "店铺",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "banner",
+							"label": "促销横幅",
+							"type": "image"
+						},
+						{
+							"slug": "images",
+							"label": "商品图",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "image",
+										"label": "图片",
+										"type": "image"
+									}
+								],
+								"maxItems": 4
+							}
+						},
+						{
+							"slug": "promotion",
+							"label": "价格说明",
+							"type": "text"
+						},
+						{
+							"slug": "title",
+							"label": "标题",
+							"type": "string"
+						},
+						{
+							"slug": "steps",
+							"label": "购买步骤",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "step",
+										"label": "步骤",
+										"type": "string"
+									}
+								],
+								"maxItems": 20
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "brand_product_slider",
+			"label": "品牌产品轮播",
+			"description": "品牌图 + 产品图轮播（鞋、箱包等均可）",
+			"icon": "view_carousel",
+			"category": "店铺",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "slides",
+							"label": "轮播图片",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "brand",
+										"label": "品牌图",
+										"type": "image"
+									},
+									{
+										"slug": "image",
+										"label": "产品图",
+										"type": "image"
+									},
+									{
+										"slug": "href",
+										"label": "跳转链接",
+										"type": "url"
+									},
+									{
+										"slug": "alt",
+										"label": "替代文字",
+										"type": "string"
+									}
+								],
+								"minItems": 1,
+								"maxItems": 20
+							}
+						},
+						{
+							"slug": "interval",
+							"label": "切换间隔（毫秒）",
+							"type": "number"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "buy_text",
+			"label": "购买说明",
+			"description": "一段说明文字 + WhatsApp 按钮",
+			"icon": "notes",
+			"category": "店铺",
+			"currentVersion": 2,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "text",
+							"label": "文字",
+							"type": "text"
+						},
+						{
+							"slug": "show_button",
+							"label": "隐藏 WhatsApp 按钮",
+							"type": "boolean"
+						}
+					]
+				},
+				{
+					"version": 2,
+					"fields": [
+						{
+							"slug": "text",
+							"label": "文字",
+							"type": "text"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "buy_note",
+			"label": "图标说明",
+			"description": "图标 + 标题 + 说明文字 + WhatsApp 按钮",
+			"icon": "truck",
+			"category": "店铺",
+			"currentVersion": 2,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "icon",
+							"label": "图标",
+							"type": "image"
+						},
+						{
+							"slug": "title",
+							"label": "标题",
+							"type": "string"
+						},
+						{
+							"slug": "text",
+							"label": "说明文字",
+							"type": "text"
+						},
+						{
+							"slug": "show_button",
+							"label": "隐藏 WhatsApp 按钮",
+							"type": "boolean"
+						}
+					]
+				},
+				{
+					"version": 2,
+					"fields": [
+						{
+							"slug": "icon",
+							"label": "图标",
+							"type": "image"
+						},
+						{
+							"slug": "title",
+							"label": "标题",
+							"type": "string"
+						},
+						{
+							"slug": "text",
+							"label": "说明文字",
+							"type": "text"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "buy_text_image",
+			"label": "图文说明",
+			"description": "一段说明文字 + 图片 + WhatsApp 按钮",
+			"icon": "image",
+			"category": "店铺",
+			"currentVersion": 2,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "text",
+							"label": "文字",
+							"type": "text"
+						},
+						{
+							"slug": "image",
+							"label": "图片",
+							"type": "image"
+						},
+						{
+							"slug": "show_button",
+							"label": "隐藏 WhatsApp 按钮",
+							"type": "boolean"
+						}
+					]
+				},
+				{
+					"version": 2,
+					"fields": [
+						{
+							"slug": "text",
+							"label": "文字",
+							"type": "text"
+						},
+						{
+							"slug": "image",
+							"label": "图片",
+							"type": "image"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "customer_show",
+			"label": "客户反馈",
+			"description": "星形分隔 + 说明文字 + 反馈截图列表",
+			"icon": "reviews",
+			"category": "店铺",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "text",
+							"label": "说明文字",
+							"type": "text"
+						},
+						{
+							"slug": "images",
+							"label": "反馈截图",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "image",
+										"label": "图片",
+										"type": "image"
+									}
+								],
+								"maxItems": 30
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "home",
+			"label": "主页",
+			"labelSingular": "主页",
+			"supports": [],
+			"fields": [
+				{
+					"slug": "layout",
+					"label": "添加区块",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"dianzhao",
+							"about",
+							"product_slider",
+							"ordering",
+							"brand_product_slider",
+							"buy_text",
+							"buy_note",
+							"buy_text_image",
+							"customer_show"
+						],
+						"maxItems": 100
+					}
+				}
+			]
+		},
+		{
+			"slug": "site_config",
+			"label": "站点配置",
+			"labelSingular": "站点配置",
+			"supports": [],
+			"fields": [
+				{
+					"slug": "whatsapp",
+					"label": "WhatsApp 号码（只填数字，含国家码）",
+					"type": "string"
+				},
+				{
+					"slug": "whatsapp_message",
+					"label": "WhatsApp 预填消息",
+					"type": "string"
+				}
+			]
+		}
+	]
+}

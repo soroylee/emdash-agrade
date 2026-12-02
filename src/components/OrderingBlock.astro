@@ -1,0 +1,154 @@
+---
+// 购买流程
+import { Image } from "emdash/ui";
+import type { BlockComponentProps } from "emdash/ui";
+import type { HomeLayoutBlock } from "../../emdash-env";
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+type OrderingValue = Extract<HomeLayoutBlock, { _type: "ordering" }>;
+
+const { value } = Astro.props as BlockComponentProps<OrderingValue>;
+
+// 后台存的是媒体引用，交给 EmDash 的 Image 组件解析
+const banner = value.banner;
+
+const cmsImages = (value.images ?? [])
+	.map((item) => item.image)
+	.filter((image): image is NonNullable<typeof image> => Boolean(image));
+
+const promotion =
+	value.promotion ?? "The Price of 45 € Includes Shipping and Customs Duties.";
+
+const title = value.title ?? "How Do I Make a Purchase?";
+
+const defaultSteps = [
+	"You Will Receive the Product Album via WhatsApp.",
+	"Please Send Us Photos of The Products You Would Like to Order.",
+	"We Will Inform You of The Product Prices and Shipping Costs.",
+	"We Will Begin Preparing Your Order Once It Is Confirmed and Payment Is Received (via PayPal or Western Union).",
+	"Before Shipment, You Will Receive a Video of The Products so You Can Verify Their Quality.",
+	"The Courier Will Deliver the Goods to Your Address; Please Ensure You Sign for The Delivery in Person.",
+];
+
+const steps =
+	value.steps
+		?.map((item) => item.step)
+		.filter((step): step is string => Boolean(step)) ?? [];
+const orderedSteps = steps.length > 0 ? steps : defaultSteps;
+---
+
+<section class="container ordering">
+	{
+		banner ? (
+			<Image class="banner" image={banner} alt={banner.alt ?? ""} />
+		) : (
+			<img class="banner" src="/ordering/banner.png" alt="" />
+		)
+	}
+
+	<div class="ad">
+		{
+			cmsImages.length > 0
+				? cmsImages.map((image) => <Image class="ad-img" image={image} alt="" />)
+				: ["/ordering/ad.jpg", "/ordering/ad.jpg"].map((src) => (
+						<img class="ad-img" src={src} alt="" />
+					))
+		}
+	</div>
+
+	<p class="promotion">{promotion}</p>
+
+	<div class="steps">
+		<div class="title">
+			<svg
+				class="bag"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.4"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+				<path d="M3 6h18" />
+				<path d="M16 10a4 4 0 0 1-8 0" />
+			</svg>
+			<h2>{title}</h2>
+		</div>
+
+		<ol>
+			{
+				orderedSteps.map((step) => (
+					<li>{step}</li>
+				))
+			}
+		</ol>
+	</div>
+
+	<WhatsAppButton />
+</section>
+
+<style>
+	.ordering {
+		display: grid;
+		gap: 18px;
+		padding: 0 0 24px;
+	}
+
+	.banner {
+		width: 100%;
+	}
+
+	.ad {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+	}
+
+	.ad-img {
+		width: 100%;
+		aspect-ratio: 5 / 3;
+		object-fit: cover;
+	}
+
+	.promotion {
+		font-size: 20px;
+		font-weight: 700;
+		line-height: 1.4;
+		color: var(--primary);
+	}
+
+	.steps {
+		display: grid;
+		gap: 8px;
+	}
+
+	.steps .title {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.bag {
+		width: 40px;
+		height: 40px;
+		color: var(--primary);
+	}
+
+	h2 {
+		font-size: 20px;
+		font-weight: 700;
+		color: var(--primary);
+	}
+
+	ol {
+		display: grid;
+		gap: 4px;
+		padding-left: 18px;
+		font-size: 15px;
+		line-height: 1.75;
+		color: #000;
+	}
+</style>

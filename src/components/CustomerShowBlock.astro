@@ -1,0 +1,98 @@
+---
+// 客户反馈
+import { Image } from "emdash/ui";
+import type { BlockComponentProps } from "emdash/ui";
+import type { HomeLayoutBlock } from "../../emdash-env";
+
+type CustomerShowValue = Extract<HomeLayoutBlock, { _type: "customer_show" }>;
+type CmsImage = NonNullable<
+	NonNullable<CustomerShowValue["images"]>[number]["image"]
+>;
+
+const { value } = Astro.props as BlockComponentProps<CustomerShowValue>;
+
+const text = value.text ?? "The image below shows very positive customer feedback regarding this watch of mine";
+
+const cmsImages = (value.images ?? [])
+	.map((item) => item.image)
+	.filter((image): image is CmsImage => Boolean(image));
+
+const defaultImages = [
+	"/customer-show/71332101.png",
+	"/customer-show/71332170.png",
+	"/customer-show/71332172.webp",
+	"/customer-show/71332191.jpg",
+	"/customer-show/71332199.jpg",
+];
+---
+
+<section class="container customer-show">
+	<div class="head-icon">
+		<svg
+			class="star"
+			viewBox="0 0 24 24"
+			fill="currentColor"
+			aria-hidden="true"
+		>
+			<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+		</svg>
+	</div>
+
+	<p>{text}</p>
+
+	<div class="list">
+		{
+			cmsImages.length > 0
+				? cmsImages.map((image) => <Image class="shot" image={image} alt="" />)
+				: defaultImages.map((src) => <img class="shot" src={src} alt="" loading="lazy" />)
+		}
+	</div>
+</section>
+
+<style>
+	.customer-show {
+		display: grid;
+		gap: 16px;
+		padding: 30px 0;
+	}
+
+	/* 星形图标两边各一条横杠 */
+	.head-icon {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.head-icon::before,
+	.head-icon::after {
+		content: "";
+		height: 1px;
+		background: var(--primary);
+		opacity: 0.4;
+	}
+
+	.star {
+		width: 22px;
+		height: 22px;
+		color: var(--primary);
+	}
+
+	p {
+		font-size: clamp(15px, 3.6vw, 17px);
+		line-height: 1.6;
+		text-align: center;
+		color: var(--primary);
+		text-wrap: balance;
+	}
+
+	.list {
+		display: grid;
+		gap: 12px;
+	}
+
+	.shot {
+		width: 100%;
+		border-radius: 3px;
+	}
+</style>

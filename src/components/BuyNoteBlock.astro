@@ -1,0 +1,75 @@
+---
+// 图标说明
+import { Image } from "emdash/ui";
+import type { BlockComponentProps } from "emdash/ui";
+import type { HomeLayoutBlock } from "../../emdash-env";
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+type BuyNoteValue = Extract<HomeLayoutBlock, { _type: "buy_note" }>;
+
+const { value } = Astro.props as BlockComponentProps<BuyNoteValue>;
+
+const icon = value.icon;
+const title = value.title ?? "Transportmethoden";
+const text =
+	value.text ??
+	"Wir versenden Ihre Bestellung gemäß den nationalen Zollbestimmungen und der von Ihnen gekauften Produktnummer per DHL, UPS, FedEx, EMS oder anderen Versandmethoden.";
+
+---
+
+<section class="container buytext">
+	<div class="info">
+		{
+			icon ? (
+				<Image class="icon" image={icon} alt={icon.alt ?? ""} />
+			) : (
+				<img class="icon" src="/buytext2/icon.svg" alt="" width="40" height="40" />
+			)
+		}
+
+		<div class="content">
+			<h3 class="title">{title}</h3>
+			<p>{text}</p>
+		</div>
+	</div>
+
+	<WhatsAppButton />
+</section>
+
+<style>
+	.buytext {
+		display: grid;
+		gap: 20px;
+		padding: 30px 0 0;
+	}
+
+	.info {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: start;
+		gap: 14px;
+	}
+
+	.icon {
+		width: 40px;
+		height: 40px;
+	}
+
+	.content {
+		display: grid;
+		gap: 4px;
+	}
+
+	.title {
+		font-size: 16px;
+		font-weight: 700;
+		color: var(--primary);
+	}
+
+	p {
+		font-size: clamp(15px, 3.6vw, 17px);
+		line-height: 1.7;
+		color: #000;
+		white-space: pre-line;
+	}
+</style>

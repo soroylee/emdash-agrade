@@ -1,0 +1,51 @@
+---
+// 图文说明
+import { Image } from "emdash/ui";
+import type { BlockComponentProps } from "emdash/ui";
+import type { HomeLayoutBlock } from "../../emdash-env";
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+type BuyTextImageValue = Extract<HomeLayoutBlock, { _type: "buy_text_image" }>;
+
+const { value } = Astro.props as BlockComponentProps<BuyTextImageValue>;
+
+const text =
+	value.text ??
+	"Since we have a vast range of products, we cannot display them all here. If you have a picture of a specific item you would like to purchase, please feel free to send it to me; if | have it in stock, I will provide you with a price quote directly.";
+
+const image = value.image;
+---
+
+<section class="container buytext">
+	<p>{text}</p>
+
+	{
+		image ? (
+			<Image class="pic" image={image} alt={image.alt ?? ""} />
+		) : (
+			<img class="pic" src="/buytext-image/photo.webp" alt="" loading="lazy" />
+		)
+	}
+
+	<WhatsAppButton />
+</section>
+
+<style>
+	.buytext {
+		display: grid;
+		gap: 20px;
+		padding: 30px 0 0;
+	}
+
+	p {
+		font-size: clamp(15px, 3.6vw, 17px);
+		line-height: 1.7;
+		color: #000;
+		text-align: center;
+	}
+
+	.pic {
+		width: 100%;
+		border-radius: 3px;
+	}
+</style>

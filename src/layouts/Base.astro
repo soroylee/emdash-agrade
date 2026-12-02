@@ -1,0 +1,87 @@
+---
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "批发和零售贸易", description = "批发和零售贸易" } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+    <!-- footer -->
+    <section class="container footer">
+      <WhatsAppButton />
+    </section>
+
+    <!-- 轮播交互：所有 [data-slider] 区块共用同一份脚本 -->
+    <script>
+      import "../scripts/carousel";
+    </script>
+  </body>
+</html>
+
+<!-- 基础样式：全局生效，slot 里的页面内容也能命中 -->
+<style is:global>
+  :root {
+    --primary: #48ba5f;
+    --primary-hover: #3ba452;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* 统一去掉默认外边距，间距一律用 grid + gap */
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  figure {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+  }
+
+  body {
+    margin: 0;
+    padding-block-start: 20px;
+    background-color: #fffaf4;
+    font-family:
+      system-ui,
+      -apple-system,
+      "PingFang SC",
+      "Microsoft YaHei",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 页面内容区：两侧各留 8px，背景图也会跟着内缩 */
+  .container {
+    width: min(calc(100% - 16px), 792px);
+    margin: auto;
+  }
+  .footer {
+    margin-bottom: 50px;
+  }
+</style>

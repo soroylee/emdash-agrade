@@ -1,0 +1,162 @@
+---
+// 产品轮播
+import { Image } from "emdash/ui";
+import type { BlockComponentProps } from "emdash/ui";
+import type { HomeLayoutBlock } from "../../emdash-env";
+
+type ProductSliderValue = Extract<HomeLayoutBlock, { _type: "product_slider" }>;
+type ProductSliderSlide = NonNullable<ProductSliderValue["slides"]>[number];
+type CmsImage = NonNullable<ProductSliderSlide["image"]>;
+
+const { value } = Astro.props as BlockComponentProps<ProductSliderValue>;
+
+interface Slide {
+	/** 后台媒体引用 */
+	image?: CmsImage;
+	/** 静态兜底路径 */
+	src?: string;
+	href?: string;
+	alt?: string;
+}
+
+const fromCms: Slide[] = (value.slides ?? [])
+	.map((slide) => ({
+		image: slide.image ?? undefined,
+		href: slide.href ?? undefined,
+		alt: slide.alt ?? "",
+	}))
+	.filter((slide) => slide.image);
+
+const defaults: Slide[] = [1, 2, 3, 4, 5, 6].map((n) => ({
+	/* 默认图同样显示按钮，但不带链接，渲染时落到 # */
+	src: `/watch/slide-${n}.jpg`,
+	alt: `Product Image ${n}`,
+}));
+
+/* 后台加了条目却没上传图片时回退默认素材，避免整块空白 */
+const slides: Slide[] = fromCms.length > 0 ? fromCms : defaults;
+
+const interval = value.interval ?? 4000;
+---
+
+<section class="container slider" data-slider data-interval={interval}>
+	<div class="track">
+		{
+			slides.map((img, i) => (
+				<div class="slide">
+					{img.image ? (
+						<Image
+							image={img.image}
+							alt={img.alt ?? ""}
+							priority={i === 0}
+						/>
+					) : (
+						<img
+							src={img.src}
+							alt={img.alt ?? ""}
+							loading={i === 0 ? "eager" : "lazy"}
+						/>
+					)}
+					<a
+						class="link"
+						href={img.href || "#"}
+						target={img.href ? "_blank" : undefined}
+						rel={img.href ? "noopener noreferrer" : undefined}
+					>
+						CLICK HERE TO ENTER
+					</a>
+				</div>
+			))
+		}
+	</div>
+
+	<div class="dots">
+		{
+			slides.map((_, i) => (
+				<button
+					class:list={["dot", i === 0 && "on"]}
+					type="button"
+					data-i={i}
+					aria-label={`第 ${i + 1} 张`}
+				/>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.slider {
+		--link-h: 56px;
+
+		position: relative;
+		overflow: hidden;
+		border-radius: 3px;
+	}
+
+	.track {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 100%;
+		transition: transform 0.4s ease;
+	}
+
+	.slide {
+		display: grid;
+		/* 不给列宽时列会被内容撑成文字宽，链接条就只占一小块 */
+		grid-template-columns: 100%;
+	}
+
+	.slide img {
+		width: 100%;
+		aspect-ratio: 1;
+		/* 正方形大图在窄屏会把链接条挤出首屏，这里限高 */
+		max-height: 70vh;
+		object-fit: cover;
+	}
+
+	.link {
+		display: grid;
+		place-items: center;
+		height: var(--link-h);
+		border: 1px solid #e0e0e0;
+		background: #fff;
+		color: #000;
+		font-size: 16px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+	}
+
+	.link:hover {
+		background: #f7f7f7;
+	}
+
+	.dots {
+		position: absolute;
+		inset: auto 0 calc(var(--link-h) + 10px);
+		display: grid;
+		grid-auto-flow: column;
+		justify-content: center;
+		gap: 6px;
+	}
+
+	.dot {
+		width: 8px;
+		height: 8px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.5);
+		cursor: pointer;
+	}
+
+	.dot.on {
+		background: #fff;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.track {
+			transition: none;
+		}
+	}
+</style>

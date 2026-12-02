@@ -1,0 +1,37 @@
+---
+// 购买说明
+import type { BlockComponentProps } from "emdash/ui";
+import type { HomeLayoutBlock } from "../../emdash-env";
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+type BuyTextValue = Extract<HomeLayoutBlock, { _type: "buy_text" }>;
+
+const { value } = Astro.props as BlockComponentProps<BuyTextValue>;
+
+const text =
+	value.text ??
+	"I am a professional Chinese watch manufacturer. In addition to watches, I also sell sneakers, bags, apparel, and other products. You can contact me directly via WhatsApp : +852 5419 3753";
+
+---
+
+<section class="container buytext">
+	<p>{text}</p>
+
+	<WhatsAppButton />
+</section>
+
+<style>
+	.buytext {
+		display: grid;
+		gap: 20px;
+		padding: 30px 0;
+	}
+
+	p {
+		font-size: clamp(15px, 3.6vw, 17px);
+		line-height: 1.7;
+		text-align: center;
+		text-wrap: balance;
+		white-space: pre-line;
+	}
+</style>
