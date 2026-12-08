@@ -150,6 +150,7 @@ export interface SiteConfig {
   status: string;
   whatsapp?: string;
   whatsapp_message?: string;
+  xiangsu?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

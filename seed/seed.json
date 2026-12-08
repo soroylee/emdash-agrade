@@ -452,6 +452,12 @@
 					"slug": "whatsapp_message",
 					"label": "WhatsApp 预填消息",
 					"type": "string"
+				},
+				{
+					"slug": "xiangsu",
+					"label": "像素",
+					"type": "text",
+					"translatable": true
 				}
 			]
 		}

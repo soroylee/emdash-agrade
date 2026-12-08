@@ -4,6 +4,7 @@
 interface SiteConfigData {
 	whatsapp?: string;
 	whatsapp_message?: string;
+	xiangsu?: string;
 }
 
 declare namespace App {

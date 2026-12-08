@@ -6,8 +6,10 @@ interface Props {
   description?: string;
 }
 
-const { title = "批发和零售贸易", description = "批发和零售贸易" } =
-  Astro.props;
+const { title = "批发和零售贸易", description = "批发和零售贸易" } = Astro.props;
+
+const pixelCode = Astro.locals.siteConfig?.xiangsu?.trim();
+
 ---
 
 <!doctype html>
@@ -18,6 +20,8 @@ const { title = "批发和零售贸易", description = "批发和零售贸易" }
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <!-- 输出像素代码 -->
+    {pixelCode && <Fragment set:html={pixelCode} />}
   </head>
   <body>
     <slot />
